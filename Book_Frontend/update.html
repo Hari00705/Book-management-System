@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Book</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #msg {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <form id="updateBookForm">
+      <h2>Update Book</h2>
+      <input type="number" id="id" placeholder="Enter Book ID to Update" required>
+      <input type="text" id="title" placeholder="New Title" required>
+      <input type="text" id="author" placeholder="New Author" required>
+      <input type="text" id="category" placeholder="New Category" required>
+      <input type="number" id="price" placeholder="New Price" required>
+      <button type="submit">Update Book</button>
+      <p id="msg"></p>
+    </form>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById("updateBookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const id = document.getElementById("id").value;
+
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        category: document.getElementById("category").value,
+        price: parseFloat(document.getElementById("price").value)
+      };
+
+      fetch(`http://localhost:8080/books/update/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(book)
+      })
+      .then(response => {
+        if (response.ok) {
+          document.getElementById("msg").textContent = "✅ Book updated successfully!";
+          document.getElementById("updateBookForm").reset();
+        } else {
+          return response.text().then(err => {
+            throw new Error("Update failed: " + err);
+          });
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        document.getElementById("msg").textContent = "❌ Failed to update book.";
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Management System</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-image: url('124405.webp');
+        background-size: cover;          /* cover full screen */
+  background-position: center;     /* center the image */
+  background-repeat: no-repeat;    /* prevent tiling */
+  background-attachment: fixed;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #f9f9f9;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #031807;
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .button-group button {
+      width: 250px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      color: white;
+    }
+
+    #one {
+      background-color: #4CAF50;
+    }
+
+    #two {
+      background-color: #008CBA;
+    }
+
+    #three {
+      background-color: #f44336;
+    }
+
+    #four {
+      background-color: #0891bf;
+      color: rgb(245, 240, 240);
+    }
+
+    .button-group button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Book Management System</h1>
+
+  <div class="button-group">
+    <a href="add.html"><button id="one">Add Books</button></a>
+   <a href="update.html"><button id="two">Update Books</button></a> 
+    <a href="available.html"><button id="three">Show Available Books</button></a>
+    <a href="delete.html"><button id="four">Delete Books</button></a>
+  </div>
+
+</body>
+</html>

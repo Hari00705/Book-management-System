@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delete Book</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f8f9fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    form {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #dc3545;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #msg {
+      text-align: center;
+      font-weight: bold;
+      color: green;
+    }
+
+    .back-link {
+      text-decoration: none;
+      margin-top: 15px;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="deleteBookForm">
+    <h2 style="text-align:center;">Delete Book</h2>
+    <input type="number" id="bookId" placeholder="Enter Book ID to Delete" required>
+    <button type="submit">Delete Book</button>
+    <p id="msg"></p>
+  </form>
+
+  <a href="index.html" class="back-link">← Back to Home</a>
+
+  <script>
+    document.getElementById("deleteBookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const id = document.getElementById("bookId").value;
+
+      fetch(`http://localhost:8080/books/delete/${id}`, {
+        method: "DELETE"
+      })
+      .then(response => {
+        if (response.ok) {
+          document.getElementById("msg").textContent = "✅ Book deleted successfully!";
+          document.getElementById("deleteBookForm").reset();
+        } else {
+          return response.text().then(err => {
+            throw new Error("Delete failed: " + err);
+          });
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        document.getElementById("msg").textContent = "❌ Failed to delete book.";
+      });
+    });
+  </script>
+
+</body>
+</html>

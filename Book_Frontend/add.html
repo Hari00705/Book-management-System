@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Book</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #msg {
+      text-align: center;
+      color: green;
+      font-weight: bold;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <form id="addBookForm">
+      <h2>Add Book</h2>
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="text" id="author" placeholder="Author" required>
+      <input type="text" id="category" placeholder="Category" required>
+      <input type="number" id="price" placeholder="Price" required>
+      <button type="submit">Add Book</button>
+      <p id="msg"></p>
+    </form>
+
+    <!-- ✅ Back to Home Link Centered Below -->
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    document.getElementById("addBookForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const book = {
+        title: document.getElementById("title").value,
+        author: document.getElementById("author").value,
+        category: document.getElementById("category").value,
+        price: parseFloat(document.getElementById("price").value)
+      };
+
+      fetch("http://localhost:8080/books/add", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(book)
+      })
+      .then(response => {
+        if (response.ok) {
+          document.getElementById("msg").textContent = "✅ Book added successfully!";
+          document.getElementById("addBookForm").reset();
+        } else {
+          return response.text().then(err => {
+            throw new Error("Server error: " + err);
+          });
+        }
+      })
+      .catch(error => {
+        console.error("Error:", error);
+        document.getElementById("msg").textContent = "❌ Failed to add book.";
+      });
+    });
+  </script>
+
+</body>
+</html>
